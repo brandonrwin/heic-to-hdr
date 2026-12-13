@@ -1,0 +1,35 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  alpine:
+    runs-on: ubuntu-latest
+    container: node:26-alpine
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh docker_install.sh
+      - run: apk add --no-cache libheif-tools python3 && (apk add --no-cache libheif-x265 2>/dev/null || true)
+      - run: sh test/smoke.sh
+
+  ubuntu:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "ubuntu:26.04"]  # 24.04 builds libavif from source
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh ubuntu_install.sh
+      - run: |
+          apt-get install -y --no-install-recommends libheif-examples python3
+          apt-get install -y --no-install-recommends libheif-plugin-x265 || true
+      - run: sh test/smoke.sh
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install libheif libavif pkg-config
+      - run: make && sudo make install
+      - run: sh test/smoke.sh
