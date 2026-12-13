@@ -14,7 +14,7 @@ SUDO=$([ "$(id -u)" = 0 ] && echo "" || echo sudo)
 command -v apt-get >/dev/null || { echo "ubuntu_install.sh needs apt-get. On Alpine use docker_install.sh." >&2; exit 1; }
 
 $SUDO apt-get update
-$SUDO apt-get install -y --no-install-recommends build-essential pkg-config ca-certificates libheif-dev
+$SUDO apt-get install -y --no-install-recommends build-essential pkg-config ca-certificates zlib1g-dev libheif-dev
 # HEVC decoding is a separate plugin on newer releases; older ones build it in.
 $SUDO apt-get install -y --no-install-recommends libheif-plugin-libde265 2>/dev/null \
   || echo "no libheif-plugin-libde265 package: assuming libheif has HEVC decoding built in"
