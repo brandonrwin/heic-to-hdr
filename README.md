@@ -88,3 +88,7 @@ encoder, e.g. aom).
 
 `sh test/smoke.sh` converts an RGBA HEIC and checks alpha. CI runs it on Alpine
 (`node:26-alpine`), Ubuntu 24.04 and 26.04, and macOS.
+
+## License
+
+[0BSD](LICENSE): use it for anything, no attribution required.
